@@ -8,6 +8,7 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — INSTRUMENT.Distortion |
+| [INTERFACES.md](INTERFACES.md) | APK.plugin.instruments.VISA.Distortion — interfaces and deployment |
 | [SDK.md](SDK.md) | SDK — INSTRUMENT.Distortion |
 | [SMOKE.md](SMOKE.md) | Smoke test — INSTRUMENT.Distortion |
 | [SDK/](SDK/) | folder |
