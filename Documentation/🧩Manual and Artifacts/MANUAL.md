@@ -53,4 +53,4 @@ The red NO BUS mark and the TEMPLATE mark show that the page sends nothing.
 
 - The panel does not expose the audio generator, the distortion meter or the level meter.
 - Both models use the one Porta_one table.
-- No manual was found for many Portable One commands, so they stay unverified.
+- Many Portable One commands have no manual source, so they stay unverified.
