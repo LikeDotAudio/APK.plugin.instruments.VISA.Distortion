@@ -34,9 +34,9 @@ The node image and the OS API image hold a copy of the library. A change shows o
 
 The first tab holds a mode list, a value field and an ON/OFF control. Its source file calls this block a DC electronic load panel.
 
-![The Portable One Dual Domain panel template, drawn by the Touch Panel runner from its BIM part. No unit is connected.](../%F0%9F%93%B8Shots/panel-Portable-One-Dual-Domain.png)
+![The Portable One Dual Domain panel template, drawn by the Touch Panel runner from its BIM part. The picture has no connected unit.](../%F0%9F%93%B8Shots/panel-Portable-One-Dual-Domain.png)
 
-*The Portable One Dual Domain panel template, drawn by the Touch Panel runner from its BIM part. No unit is connected.*
+*The Portable One Dual Domain panel template, drawn by the Touch Panel runner from its BIM part. The picture has no connected unit.*
 
 The red NO BUS mark and the TEMPLATE mark show that the page sends nothing.
 
