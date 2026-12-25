@@ -91,3 +91,62 @@ The panels and tables come from the BIM part (ROAD-3565). `generate_panels.py --
 - SCPI-99: header paths, short forms and the `;` path rule (`_komand/scpi_paths.py`).
 - IEEE 488.2: common commands such as `*IDN?`; `*IDN?` goes last in a stacked message.
 - VISA resource strings for LAN, GPIB, USB and serial.
+
+## Model folders
+
+A model is a folder that holds `<Model>.gui`. This family has 2. Every folder has `<Model>.gui` and `<Model>.api.json`; the table lists the other files.
+
+| Model | Other files |
+|---|---|
+| `Porta_one` | `Porta_one.komand`, `Porta_one.scpi.json`, `SOURCES.md`, `commands_tree.md` |
+
+`<Model>.scpi.json` is the SCPI tree of the model (`_komand/schemas/scpi.schema.json`, checked by `_komand/scpi_paths.py`). Keys used here: `manual`, `model`, `native`, `optional`, `roots`, `spellings`, `unresolved`.
+
+## Argument and reply vocabulary of the command tables
+
+- `arg` / `args` keys: `default`, `kind`, `unit`, `values`.
+- argument `kind` values: `bool`, `enum`, `integer`, `numeric`, `unknown`.
+- `returns` keys: `count`, `fields`, `separator`, `type`, `unit`; `returns.type` values: `BLOCK`, `BOOL`, `CRD`, `ERROR`, `NR1`, `NR3`.
+- `utopia` marks (the `UTOPIA` stacked read, `_komand/generate_device_apis.py:450`): none.
+
+## Panel field contract
+
+Keys and values that the files in `gui/` carry, with the line of the first use in that file. The reader column names one place in the code that uses the key.
+
+### `gui/Distortion.cad.json` (293 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaTable` :12.
+- Bus topics: `APK.audio/Gui/CaptureDrawing/Distortion/groups` :100 (and 4 more under `APK.audio/Gui/CaptureDrawing/Distortion/`); `APK.audio/System/CapturePoints/Distortion/<serial>/<terminal>` :72 (and 3 more under `APK.audio/System/CapturePoints/Distortion/`).
+
+### `gui/Distortion.json` (313 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :15, `OcaSeparator` :305, `_GuiActuator` :55, `_GuiButtonToggle` :156, `_GuiDropDownOption` :33, `_TextInput` :100.
+- `komand_type`: `do` :29, `set` :32.
+- `sub_path`: `Distortion` :2.
+- `command`: `Reset_Device` :262, `Set_Input` :228, `Set_Mode` :81.
+- `input_name`: `state` :199, `value` :82.
+
+### `gui/Distortion.probe.json` (145 lines)
+
+- Widget `type`: `OcaBin` :3, `OcaBlock` :12, `OcaTable` :36, `_GuiSweepStatus` :22.
+- HTTP endpoints: `/api/discovery/sweep` :27, `/api/poke` :62.
+- Bus topics: `APK.audio/Gui/CapturePoints/Distortion` :40; `APK.audio/System/CapturePoints/Distortion/<serial>/<terminal>` :120 (and 3 more under `APK.audio/System/CapturePoints/Distortion/`); `APK.audio/System/CapturePoints/Poke` :63; `APK.audio/System/CapturePoints/Sweep` :26.
+
+| Key | First use | A reader |
+|---|---|---|
+| `command` | `gui/Distortion.json:81` | `AUDIO.komand/src/models.rs:31` |
+| `converter` | `gui/Distortion.json:83` | `AUDIO.komand/src/models.rs:35` |
+| `enable` | `gui/Distortion.json:78` | `AUDIO.komand/src/models.rs:25` |
+| `endpoint` | `gui/Distortion.probe.json:27` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/special/SweepStatus/SweepStatus.jsx:44` |
+| `input_name` | `gui/Distortion.json:82` | `AUDIO.komand/src/models.rs:33` |
+| `komand_handler` | `gui/Distortion.json:77` | `WEB.Frontend-Assets/SRC/FrontEnd/comMQTT/MqttProvider.jsx:82` |
+| `komand_type` | `gui/Distortion.json:79` | `AUDIO.komand/src/models.rs:27` |
+| `poke` | `gui/Distortion.probe.json:61` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:168` |
+| `refresh` | `gui/Distortion.cad.json:90` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:196` |
+| `source` | `gui/Distortion.cad.json:91` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaSchematicRail.jsx:36` |
+| `stream` | `gui/Distortion.probe.json:63` | `WEB.Frontend-Assets/SRC/FrontEnd/libControl/text/OcaTable/OcaTable.jsx:409` |
+| `sub_path` | `gui/Distortion.json:80` | `AUDIO.komand/src/models.rs:29` |
+
+## Audit coverage
+
+Read (2026-12-24): `thing.json`, this page, and the parent library's Python tools, Rust crate and schemas. The 1 command table(s), the files in `gui/` and the `.scpi.json` files were analysed by script (keys, counts, values, line numbers), not read line by line; samples were read by eye. `<Model>.gui` and `api.json` files: counts and keys by script, a sample read. Not read: `README.md` (generated), `commands_tree.md`, most `SOURCES.md`, `.dxf` drawings and any spreadsheet.
